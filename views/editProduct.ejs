@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 border p-4 shadow-sm bg-light">
+            <h2 class="mb-4 text-center">Edit Product</h2>
+            <form action="/edit/<%= product.id %>" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="oldImage" value="<%= product.image %>">
+                <div class="mb-3">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" name="name" class="form-control" value="<%= product.NAME %>" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <input type="text" name="category" class="form-control" value="<%= product.category %>">
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Price (Baht)</label>
+                        <input type="number" name="price" class="form-control" value="<%= product.price %>" step="0.01" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Stock</label>
+                        <input type="number" name="stock" class="form-control" value="<%= product.stock %>" required>
+                    </div>
+                </div>
+                <div class="mb-3 text-start">
+                    <label class="form-label">Current Image</label><br>
+                    <img src="/uploads/<%= product.image %>" width="100" class="mb-2 rounded shadow-sm border">
+                    <input type="file" name="image" class="form-control" accept="image/*">
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning text-white">Update Product</button>
+                    <a href="/" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
